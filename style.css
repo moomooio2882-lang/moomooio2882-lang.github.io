@@ -1,0 +1,443 @@
+/* ==============================
+   RESET & BASE
+   ============================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0a0a1a;
+  --bg-card: rgba(20, 18, 50, 0.85);
+  --accent: #a855f7;
+  --accent-light: #c084fc;
+  --accent-glow: rgba(168, 85, 247, 0.4);
+  --gold: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.35);
+  --text-primary: #e8e0f0;
+  --text-secondary: #a8a0c0;
+  --border-glass: rgba(168, 85, 247, 0.2);
+  --radius: 16px;
+  --font-stack: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-stack);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#starCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==============================
+   APP CONTAINER
+   ============================== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================
+   SECTIONS
+   ============================== */
+.section {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeSlideIn 0.6s ease-out both;
+}
+
+.section.visible {
+  display: flex;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   INTRO
+   ============================== */
+.main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+/* ==============================
+   CRYSTAL BALL
+   ============================== */
+.crystal-ball {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.crystal-ball:hover {
+  transform: scale(1.05);
+}
+
+.crystal-inner {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(200, 160, 255, 0.25), transparent 60%),
+              radial-gradient(circle at 50% 50%, rgba(100, 60, 180, 0.15), transparent 70%);
+  border: 2px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 40px var(--accent-glow), inset 0 0 30px rgba(168, 85, 247, 0.1);
+}
+
+.crystal-emoji {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+.crystal-glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  animation: pulse 2.5s ease-in-out infinite;
+  z-index: -1;
+}
+
+.crystal-base {
+  width: 70px;
+  height: 14px;
+  background: linear-gradient(to bottom, #3a2a6e, #1a1040);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  margin-top: -4px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.15); }
+}
+
+/* ==============================
+   BUTTONS
+   ============================== */
+.btn {
+  position: relative;
+  padding: 0.9rem 2.4rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+  font-family: var(--font-stack);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent-light);
+  border: 2px solid var(--accent);
+  margin-top: 1.5rem;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.15);
+}
+
+.btn-secondary:hover {
+  background: rgba(168, 85, 247, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+.btn-sparkle {
+  display: inline-block;
+  animation: twinkle 1.5s ease-in-out infinite;
+  margin: 0 0.25rem;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ==============================
+   LOADING / MAGIC CIRCLE
+   ============================== */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.magic-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.ring-1 {
+  width: 100%;
+  height: 100%;
+  border-top-color: var(--accent);
+  border-bottom-color: var(--accent);
+  animation: spin 2s linear infinite;
+}
+
+.ring-2 {
+  width: 75%;
+  height: 75%;
+  border-left-color: var(--gold);
+  border-right-color: var(--gold);
+  animation: spin 1.5s linear infinite reverse;
+}
+
+.ring-3 {
+  width: 50%;
+  height: 50%;
+  border-top-color: var(--accent-light);
+  border-bottom-color: var(--accent-light);
+  animation: spin 1s linear infinite;
+}
+
+.magic-emoji {
+  font-size: 2.2rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ==============================
+   RESULT CARD
+   ============================== */
+.result-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 40px rgba(168, 85, 247, 0.08);
+  backdrop-filter: blur(10px);
+  animation: cardReveal 0.6s ease-out both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.result-header {
+  padding: 1.75rem 1.5rem 1.25rem;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.12) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.result-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 8px var(--gold-glow));
+}
+
+.result-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.4rem;
+}
+
+.result-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Fortune items */
+.result-body {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fortune-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  text-align: left;
+  transition: background 0.3s;
+}
+
+.fortune-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fortune-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.fortune-item h3 {
+  font-size: 0.85rem;
+  color: var(--accent-light);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fortune-item p {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+/* Footer / Closing */
+.result-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border-glass);
+  background: linear-gradient(0deg, rgba(251, 191, 36, 0.06) 0%, transparent 100%);
+}
+
+.closing-quote {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1.6;
+}
+
+.closing-quote::before {
+  content: '「';
+}
+.closing-quote::after {
+  content: '」';
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 400px) {
+  .main-title {
+    font-size: 1.6rem;
+  }
+  .app-container {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+  .crystal-inner {
+    width: 110px;
+    height: 110px;
+  }
+  .crystal-emoji {
+    font-size: 2.8rem;
+  }
+  .result-body {
+    padding: 1rem;
+  }
+  .fortune-item {
+    padding: 0.7rem 0.8rem;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ 神秘命運占卜 ✨</title>
+  <meta name="description" content="來一場神秘的命運占卜吧！探索你的工作、學業、愛情、金錢運勢。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas for starfield background -->
+  <canvas id="starCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- ===== INTRO SECTION ===== -->
+    <section id="introSection" class="section visible">
+      <h1 class="main-title">✨ 神秘命運占卜 ✨</h1>
+      <p class="subtitle">宇宙的能量正在匯聚……<br>讓星辰為你揭示今日的命運指引 🔮</p>
+
+      <div class="crystal-ball" id="crystalBall">
+        <div class="crystal-inner">
+          <span class="crystal-emoji">🔮</span>
+          <div class="crystal-glow"></div>
+        </div>
+        <div class="crystal-base"></div>
+      </div>
+
+      <button id="startBtn" class="btn btn-primary">
+        <span class="btn-sparkle">✦</span>
+        開始占卜
+        <span class="btn-sparkle">✦</span>
+      </button>
+    </section>
+
+    <!-- ===== ANIMATION SECTION ===== -->
+    <section id="loadingSection" class="section">
+      <div class="loading-container">
+        <div class="magic-circle">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <span class="magic-emoji">⭐</span>
+        </div>
+        <p class="loading-text">命運之輪正在轉動…</p>
+      </div>
+    </section>
+
+    <!-- ===== RESULT SECTION ===== -->
+    <section id="resultSection" class="section">
+      <div class="result-card">
+        <div class="result-header">
+          <span id="resultEmoji" class="result-emoji"></span>
+          <h2 id="resultName" class="result-name"></h2>
+          <p id="resultDesc" class="result-desc"></p>
+        </div>
+
+        <div class="result-body">
+          <div class="fortune-item">
+            <span class="fortune-icon">💼</span>
+            <div>
+              <h3>工作運</h3>
+              <p id="resultWork"></p>
+            </div>
+          </div>
+          <div class="fortune-item">
+            <span class="fortune-icon">📚</span>
+            <div>
+              <h3>學業運</h3>
+              <p id="resultStudy"></p>
+            </div>
+          </div>
+          <div class="fortune-item">
+            <span class="fortune-icon">💕</span>
+            <div>
+              <h3>愛情運</h3>
+              <p id="resultLove"></p>
+            </div>
+          </div>
+          <div class="fortune-item">
+            <span class="fortune-icon">💰</span>
+            <div>
+              <h3>金錢運</h3>
+              <p id="resultMoney"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-footer">
+          <p id="resultClosing" class="closing-quote"></p>
+        </div>
+      </div>
+
+      <button id="retryBtn" class="btn btn-secondary">
+        🔄 再占卜一次
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
